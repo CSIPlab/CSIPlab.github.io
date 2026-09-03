@@ -3,304 +3,1324 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Computational Sensing and Information Processing Lab at UC Riverside. Research in computational imaging, inverse problems, and robust and trustworthy machine learning.">
+    <meta name="description" content="Computational Sensing and Information Processing Lab at UC Riverside. Research in computational imaging and optics, inverse problems, and robust and trustworthy machine learning.">
     <meta name="author" content="M. Salman Asif">
 
     <title>CSIPLab | Computational Sensing and Information Processing Lab, UCR</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!--
+        Styles are inlined so this page is self-contained (team.html still uses
+        src/css/home.css). Layout, palette and scale mirror hesunpu.github.io:
+        sticky top bar, 960px column, near-white page with white cards,
+        one blue accent, soft shadows, no webfont, no CSS framework.
+    -->
+    <style>
+    /* --- design tokens ----------------------------------------------------- */
 
-    <link rel="stylesheet" href="src/css/home.css">
+    :root {
+      --bg: #f9fafb;
+      --bg-alt: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius-lg: 14px;
+      --radius-xl: 999px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- sticky top bar ---------------------------------------------------- */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(249, 250, 251, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    nav a {
+      padding: 0.25rem 0;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1rem 3rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    /* stop in-page jumps just below the sticky bar */
+    #about,
+    #research,
+    #team,
+    #publications {
+      scroll-margin-top: 80px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 0.75rem;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-top: 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin-top: 1.25rem;
+    }
+
+    /* --- hero -------------------------------------------------------------- */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 4.2fr) minmax(0, 1.5fr);
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .title-line {
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    .tagline {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .hero-right {
+      text-align: right;
+    }
+
+    .profile-photo {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: var(--shadow-soft);
+      border: 3px solid #ffffff;
+      display: inline-block;
+    }
+
+    .photo-caption {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .contact-links {
+      margin: 0.3rem 0 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-links a {
+      margin: 0 0.25rem;
+    }
+
+    /* --- openings / news banner -------------------------------------------- */
+
+    .working-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1.25rem;
+      margin-top: 0.1rem;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .news {
+      list-style: none;
+      margin: 0.15rem 0 0;
+      padding-left: 0;
+    }
+
+    .news li {
+      margin-bottom: 0.15rem;
+    }
+
+    .news li::before {
+      content: "- ";
+      color: var(--muted);
+    }
+
+    .news-venue {
+      font-weight: 600;
+    }
+
+    /* --- labelled list (team) ---------------------------------------------- */
+
+    .list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.5rem 0 0;
+      font-size: 0.95rem;
+    }
+
+    .list li {
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .time-span {
+      font-weight: 600;
+      margin-right: 0.35rem;
+      white-space: nowrap;
+      min-width: 120px;
+      flex-shrink: 0;
+    }
+
+    /* --- research cards ---------------------------------------------------- */
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .research-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .research-card:hover {
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.10);
+      transform: translateY(-2px);
+    }
+
+    .research-card a {
+      display: block;
+      color: inherit;
+    }
+
+    .research-card a:hover {
+      text-decoration: none;
+    }
+
+    .research-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    /* our thumbnails are diagrams rather than photographs: show them whole */
+    .research-card.diagram img {
+      object-fit: contain;
+      background: #f3f4f6;
+      padding: 0.4rem;
+    }
+
+    .research-card h3 {
+      font-size: 0.92rem;
+      margin: 0;
+      padding: 0.6rem 0.85rem 0.65rem;
+    }
+
+    /* --- publications ------------------------------------------------------ */
+
+    .pub-intro {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .pub-view-toggle {
+      display: inline-flex;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      padding: 0.16rem;
+      background: #f3f4f6;
+      margin-bottom: 1rem;
+    }
+
+    .pub-view-toggle button {
+      border: none;
+      background: transparent;
+      padding: 0.28rem 0.8rem;
+      border-radius: var(--radius-xl);
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .pub-view-toggle button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .subtopic-nav {
+      margin: 0 0 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+    }
+
+    .subtopic-nav a {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 0.16rem 0.7rem;
+      border-radius: var(--radius-xl);
+      cursor: pointer;
+      color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .subtopic-nav a:hover {
+      background: #e5e7eb;
+      border-color: #d1d5db;
+      text-decoration: none;
+    }
+
+    .pub-view {
+      display: none;
+    }
+
+    .pub-view.active {
+      display: block;
+    }
+
+    .pub-group {
+      margin-bottom: 1.4rem;
+      scroll-margin-top: 80px; /* avoid the sticky bar covering the title */
+    }
+
+    .pub-group h3 {
+      margin-bottom: 0.45rem;
+    }
+
+    .pub-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .pub-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .pub-item:last-child {
+      border-bottom: none;
+    }
+
+    .pub-teaser {
+      width: 100%;
+      max-width: 120px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e5e7eb;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .pub-teaser img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+    }
+
+    .pub-title {
+      font-weight: 600;
+    }
+
+    /* Titles and author names are links here, but they should read as text —
+       the reference keeps the accent colour for the link row only. */
+    .pub-title a {
+      color: inherit;
+    }
+
+    .pub-title a:hover {
+      color: var(--accent);
+    }
+
+    .pub-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .pub-meta a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: #d1d5db;
+      text-underline-offset: 2px;
+    }
+
+    .pub-meta a:hover {
+      color: var(--accent);
+      text-decoration-color: currentColor;
+    }
+
+    .pub-tldr {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0.35rem 0 0;
+    }
+
+    .pub-meta-row {
+      margin-top: 0.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .pub-tag {
+      font-size: 0.8rem;
+      padding: 0.12rem 0.6rem;
+      border-radius: var(--radius-xl);
+      border: 1px solid #d1d5db;
+      color: #374151;
+      background: #f9fafb;
+      display: inline-block;
+    }
+
+    /* orals, tutorials and other distinctions read as accent pills */
+    .pub-tag--award {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    .pub-links a {
+      margin-right: 0.5rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    /* --- small screens ----------------------------------------------------- */
+
+    @media (max-width: 768px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: left;
+      }
+
+      .hero-left {
+        order: 2;
+      }
+
+      .hero-right {
+        order: 1;
+        text-align: left;
+      }
+
+      .profile-photo {
+        max-width: 160px;
+      }
+
+      .pub-item {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pub-teaser {
+        max-width: 100%;
+      }
+    }
+    </style>
 </head>
-
 <body>
-<div class="page">
 
-    <header class="site-header">
-        <h1 class="lab-name">Computational Sensing and Information Processing Lab</h1>
-        <p class="lab-tagline">Computational Imaging and Machine Learning at UC Riverside</p>
-
-        <p class="lab-intro">
-            We are a research group in the
-            <a href="https://www.ece.ucr.edu/" target="_blank" rel="noopener">Department of Electrical and Computer Engineering</a>
-            at the University of California, Riverside, directed by
-            <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
-            Our work spans computational imaging and optics, inverse problems, and machine learning &mdash;
-            with a recent focus on wavefront sensing, robust multimodal learning, and trustworthy AI.
-        </p>
-
-        <p class="inline-links">
-            <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">Director</a>
-            <span class="sep">/</span>
-            <a href="team.html">Team</a>
-            <span class="sep">/</span>
-            <a href="https://github.com/CSIPlab" target="_blank" rel="noopener">GitHub</a>
-            <span class="sep">/</span>
-            <a href="https://www.ece.ucr.edu/" target="_blank" rel="noopener">UCR ECE</a>
-        </p>
+    <header>
+        <div class="nav-inner">
+            <div class="brand">CSIP Lab @ UC Riverside</div>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="https://github.com/CSIPlab" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <h2 class="section-title">Research</h2>
-        <p class="section-note">Recent work is <span class="paper-tag">highlighted</span>.</p>
 
-        <!--
-            To add a project, copy one <article class="paper"> block below and place it in
-            publication-date order (newest at the top). Add the class "paper--new" for
-            highlighting, and remove it from older entries as new ones are added.
-            Thumbnails are served from each project's own sub-directory.
-        -->
-        <div class="papers">
+        <!-- ==================== About ==================== -->
+        <section id="about">
+            <div class="hero">
+                <div class="hero-left">
+                    <h1>Computational Sensing and Information Processing Lab</h1>
+                    <p class="title-line">
+                        <strong><a href="https://www.ece.ucr.edu/" target="_blank" rel="noopener">Department of Electrical and Computer Engineering</a></strong><br>
+                        <strong><a href="https://www.ucr.edu/" target="_blank" rel="noopener">University of California, Riverside</a></strong><br>
+                        <strong>Directed by <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a></strong>
+                    </p>
 
-            <!-- ECCV 2026 · project page lives in the separate CSIPlab/coprime-psi repository -->
-            <article class="paper paper--new">
-                <div class="paper-thumb">
+                    <p class="tagline">
+                        We build sensing systems and algorithms that recover the signals hidden in
+                        indirect, incomplete, or corrupted measurements. Our work spans computational
+                        imaging and optics, inverse problems, and machine learning &mdash; with a recent
+                        focus on wavefront sensing, robust multimodal learning, and trustworthy AI. We
+                        combine physics-based models with data-driven priors, and validate the results
+                        on hardware prototypes and real multimodal datasets.
+                    </p>
+
+                    <div class="contact-links">
+                        Links:
+                        <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">Director</a>
+                        <a href="team.html">Team</a>
+                        <a href="https://github.com/CSIPlab" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://scholar.google.com/citations?user=Dl0puDcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+                        <a href="mailto:sasif@ucr.edu">Email</a>
+                        <a href="https://www.ece.ucr.edu/" target="_blank" rel="noopener">UCR ECE</a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <img src="img/team/asif.jpg" alt="M. Salman Asif" class="profile-photo">
+                    <span class="photo-caption">M. Salman Asif, Director</span>
+                </div>
+            </div>
+
+            <div class="working-banner">
+                <div>
+                    <strong>Positions available</strong><br>
+                    We are looking for new PhD students to work on computational imaging and
+                    multimodal machine learning. Undergraduates at UCR interested in computational
+                    imaging, machine learning, or computer vision are also welcome to get in touch.
+                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">More details &rarr;</a>
+                </div>
+
+                <div style="margin-top: 1rem;">
+                    <strong>News</strong>
+                    <!--
+                        Source of record: https://intra.ece.ucr.edu/~sasif/ ("News and updates").
+                        That list is undated, so entries here are newest-first without dates.
+                    -->
+                    <ul class="news">
+                        <li>
+                            <span class="news-venue">ECCV 2026</span> &mdash; Two papers accepted:
+                            <a href="https://csiplab.github.io/coprime-psi/" target="_blank" rel="noopener">Provable and Robust Wavefront Sensing via Self-Reference Interferometry &rarr;</a>,
+                            and BitRIC: Efficient Neural Compression of LiDAR Range Images via Hierarchical Bitplanes.
+                        </li>
+                        <li>
+                            <span class="news-venue">TMLR</span> &mdash; One paper accepted.
+                            <a href="https://arxiv.org/abs/2406.08443" target="_blank" rel="noopener">Transformation-Dependent Adversarial Attacks &rarr;</a>
+                        </li>
+                        <li>
+                            <span class="news-venue">Service</span> &mdash; Salman Asif is serving as Technical Program Chair for
+                            <a href="https://www.asilomarsscconf.org/" target="_blank" rel="noopener">Asilomar 2026</a>.
+                        </li>
+                        <li>
+                            <span class="news-venue">ICLR 2026</span> &mdash; One paper accepted.
+                            <a href="https://arxiv.org/abs/2510.07206" target="_blank" rel="noopener">EigenScore: OOD Detection using Covariance in Diffusion Models &rarr;</a>
+                        </li>
+                        <li>
+                            <span class="news-venue">NSF</span> &mdash; New NSF Medium award, <em>Robustness to Distribution Shifts in
+                            Computational Imaging &mdash; Inference, Sampling, and Adaptation</em>, with Ulugbek Kamilov (WashU).
+                            <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2504614" target="_blank" rel="noopener">Award &rarr;</a>
+                        </li>
+                        <li>
+                            <span class="news-venue">IEEE TCI</span> &mdash; One paper accepted.
+                            <a href="https://arxiv.org/abs/2409.08906" target="_blank" rel="noopener">Gaussian is All You Need: Solving Inverse Problems via Diffusion Posterior Sampling &rarr;</a>
+                            (<a href="https://github.com/CSIPlab/CoDPS" target="_blank" rel="noopener">code</a>)
+                        </li>
+                        <li>
+                            <span class="news-venue">ICCV 2025</span> &mdash; One paper accepted.
+                            <a href="https://iccv.thecvf.com/virtual/2025/poster/2445" target="_blank" rel="noopener">VOccl3D: A Video Benchmark for 3D Human Pose and Shape Estimation under Real Occlusions &rarr;</a>
+                        </li>
+                        <li>
+                            <span class="news-venue">ICML 2025</span> &mdash; One paper accepted.
+                            <a href="slug/">Targeted Unlearning with Single Layer Unlearning Gradient &rarr;</a>
+                        </li>
+                    </ul>
+                    <a href="https://intra.ece.ucr.edu/~sasif/news.html" target="_blank" rel="noopener">More &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Research ==================== -->
+        <section id="research">
+            <h2>Research</h2>
+
+            <p class="pub-intro">
+                Our work groups into the four threads below. The
+                <a href="#publications">publications</a> section lists the projects behind them, and the
+                director's page has the full
+                <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">research overview</a>.
+            </p>
+
+            <!--
+                To add a thread, copy one <div class="research-card diagram"> block.
+                Keep the "diagram" class while the thumbnail is a figure rather than a photo.
+            -->
+            <div class="research-grid">
+
+                <div class="research-card diagram">
                     <a href="https://csiplab.github.io/coprime-psi/" target="_blank" rel="noopener">
                         <img src="https://csiplab.github.io/coprime-psi/assets/intro_figure_v5.png"
                              alt="Self-reference interferometry wavefront sensing overview">
+                        <h3>Computational Imaging<br>&amp; Optics</h3>
                     </a>
                 </div>
-                <div class="paper-body">
-                    <a class="paper-title" href="https://csiplab.github.io/coprime-psi/" target="_blank" rel="noopener">Provable and Robust Wavefront Sensing via Self-Reference Interferometry</a>
-                    <span class="paper-tag">(New)</span>
-                    <br>
-                    <span class="paper-authors">
-                        <a href="https://nebiyouten.github.io/" target="_blank" rel="noopener">Nebiyou Yismaw</a>,
-                        <a href="https://vishwa91.github.io/" target="_blank" rel="noopener">Vishwanath Saragadam</a>,
-                        <a href="https://www.ece.cmu.edu/directory/bios/sankaranarayanan-aswin.html" target="_blank" rel="noopener">Aswin C. Sankaranarayanan</a>,
-                        <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>
-                    </span>
-                    <br>
-                    <span class="paper-venue"><em>European Conference on Computer Vision (ECCV)</em>, 2026</span>
-                    <span class="paper-award">(Oral Presentation)</span>
-                    <br>
-                    <span class="paper-links">
-                        <a href="https://csiplab.github.io/coprime-psi/" target="_blank" rel="noopener">project page</a>
-                        <span class="sep">/</span>
-                        <a href="https://arxiv.org/abs/2604.03564" target="_blank" rel="noopener">arXiv</a>
-                        <span class="sep">/</span>
-                        <a href="https://csiplab.github.io/coprime-psi/assets/paper.pdf" target="_blank" rel="noopener">paper</a>
-                        <span class="sep">/</span>
-                        <a href="https://csiplab.github.io/coprime-psi/assets/supplementary.pdf" target="_blank" rel="noopener">supplementary</a>
-                    </span>
-                    <p class="paper-tldr">
-                        Interfering an incoming wave with spatially shifted copies of itself removes the need for a stable
-                        reference beam. We recover the global phase by propagating pairwise differences across a connected
-                        graph, and prove that co-prime shifts guarantee connectivity and bound error accumulation &mdash;
-                        recovering complete phase profiles from as few as eight measurements, validated on a hardware prototype.
-                    </p>
-                </div>
-            </article>
 
-            <article class="paper">
-                <div class="paper-thumb">
-                    <a href="cross-modal-proxy-tokens/">
-                        <img loading="lazy" src="./cross-modal-proxy-tokens/img/model-diagram-4.png" alt="Cross-Modal Proxy Tokens">
-                    </a>
-                </div>
-                <div class="paper-body">
-                    <a class="paper-title" href="cross-modal-proxy-tokens/">Robust Multimodal Learning via Cross-Modal Proxy Tokens</a>
-                    <br>
-                    <span class="paper-authors">
-                        <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>,
-                        Ameya Patil,
-                        Mashhour Solh,
-                        <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>
-                    </span>
-                    <br>
-                    <span class="paper-venue"><em>Transactions on Machine Learning Research (TMLR)</em>, 2025</span>
-                    <br>
-                    <span class="paper-links">
-                        <a href="cross-modal-proxy-tokens/">project page</a>
-                        <span class="sep">/</span>
-                        <a href="https://openreview.net/forum?id=Wtc6wvcYJ0" target="_blank" rel="noopener">OpenReview</a>
-                        <span class="sep">/</span>
-                        <a href="https://arxiv.org/abs/2501.17823" target="_blank" rel="noopener">arXiv</a>
-                        <span class="sep">/</span>
-                        <a href="https://github.com/CSIPlab/Cross-Modal-Proxy-Tokens" target="_blank" rel="noopener">code</a>
-                    </span>
-                    <p class="paper-tldr">
-                        Cross-modal proxy tokens approximate the class token of a missing modality by attending only to the
-                        tokens of the available modality &mdash; no modality generation, no auxiliary networks. With rank-1
-                        LoRA adapters in frozen unimodal encoders, this beats state-of-the-art baselines across missing rates
-                        on five datasets while staying competitive with complete modalities.
-                    </p>
-                </div>
-            </article>
-
-            <article class="paper">
-                <div class="paper-thumb">
-                    <a href="icip2025_multimodal/">
-                        <img loading="lazy" src="./icip2025_multimodal/img/mml-tutorial.png" alt="Robust Multimodal Learning Tutorial">
-                    </a>
-                </div>
-                <div class="paper-body">
-                    <a class="paper-title" href="icip2025_multimodal/">Foundations and Recent Trends in Robust Multimodal Learning</a>
-                    <br>
-                    <span class="paper-authors">
-                        <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>,
-                        <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>
-                    </span>
-                    <br>
-                    <span class="paper-venue"><em>IEEE International Conference on Image Processing (ICIP)</em>, 2025</span>
-                    <span class="paper-award">(Tutorial)</span>
-                    <br>
-                    <span class="paper-links">
-                        <a href="icip2025_multimodal/">tutorial page</a>
-                    </span>
-                    <p class="paper-tldr">
-                        A tutorial overview of robust multimodal learning, from the fundamentals of fusion, alignment, and
-                        representation learning through the architectures and models that keep performance from collapsing
-                        when modalities are noisy or missing.
-                    </p>
-                </div>
-            </article>
-
-            <article class="paper">
-                <div class="paper-thumb">
-                    <a href="slug/">
-                        <img loading="lazy" src="./slug/assets/project/slug/slug-framework.svg" alt="SLUG: Single Layer Unlearning Gradient">
-                    </a>
-                </div>
-                <div class="paper-body">
-                    <a class="paper-title" href="slug/">Targeted Unlearning with Single Layer Unlearning Gradient</a>
-                    <br>
-                    <span class="paper-authors">
-                        <a href="https://zikuicai.github.io/" target="_blank" rel="noopener">Zikui Cai</a>,
-                        <a href="https://ytengtan.github.io/" target="_blank" rel="noopener">Yaoteng Tan</a>,
-                        <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>
-                    </span>
-                    <br>
-                    <span class="paper-venue"><em>International Conference on Machine Learning (ICML)</em>, 2025</span>
-                    <br>
-                    <span class="paper-links">
-                        <a href="slug/">project page</a>
-                        <span class="sep">/</span>
-                        <a href="https://arxiv.org/abs/2407.11867" target="_blank" rel="noopener">arXiv</a>
-                        <span class="sep">/</span>
-                        <a href="https://github.com/CSIPlab/SLUG" target="_blank" rel="noopener">code</a>
-                        <span class="sep">/</span>
-                        <a href="https://colab.research.google.com/drive/1sjLWKPIXi961KPV-t1ugIdwaF7bdBjt7?usp=sharing" target="_blank" rel="noopener">demo</a>
-                    </span>
-                    <p class="paper-tldr">
-                        SLUG unlearns targeted information by updating a single critical layer from a one-time gradient
-                        computation, using layer-importance and gradient-alignment metrics to pick that layer. It removes
-                        concrete and abstract concepts from CLIP, Stable Diffusion, and VLMs at a small fraction of the
-                        compute of existing methods.
-                    </p>
-                </div>
-            </article>
-
-            <article class="paper">
-                <div class="paper-thumb">
-                    <a href="Missing-Modality-Adaptation/">
-                        <img loading="lazy" src="./Missing-Modality-Adaptation/img/ssf-final.png" alt="Parameter-efficient adaptation for missing modalities">
-                    </a>
-                </div>
-                <div class="paper-body">
-                    <a class="paper-title" href="Missing-Modality-Adaptation/">Robust Multimodal Learning with Missing Modalities via Parameter-Efficient Adaptation</a>
-                    <br>
-                    <span class="paper-authors">
-                        <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>,
-                        Ashley Prater-Bennette,
-                        <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>
-                    </span>
-                    <br>
-                    <span class="paper-venue"><em>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</em>, 2024</span>
-                    <br>
-                    <span class="paper-links">
-                        <a href="Missing-Modality-Adaptation/">project page</a>
-                        <span class="sep">/</span>
-                        <a href="https://ieeexplore.ieee.org/document/10713849" target="_blank" rel="noopener">IEEE Xplore</a>
-                        <span class="sep">/</span>
-                        <a href="https://arxiv.org/abs/2310.03986" target="_blank" rel="noopener">arXiv</a>
-                        <span class="sep">/</span>
-                        <a href="https://github.com/CSIPlab/Robust-multimodal-learning" target="_blank" rel="noopener">code</a>
-                    </span>
-                    <p class="paper-tldr">
-                        Pretrained multimodal networks degrade sharply when a modality is absent at test time. Modulating
-                        intermediate features with fewer than 1% of the model's parameters compensates for the missing inputs,
-                        and often beats dedicated networks trained for each available modality combination &mdash; demonstrated
-                        on five tasks across seven datasets.
-                    </p>
-                </div>
-            </article>
-
-            <article class="paper">
-                <div class="paper-thumb">
-                    <a href="MMSFormer/">
-                        <img loading="lazy" src="./MMSFormer/img/MMSFormer-min.png" alt="MMSFormer architecture">
-                    </a>
-                </div>
-                <div class="paper-body">
-                    <a class="paper-title" href="MMSFormer/">MMSFormer: Multimodal Transformer for Material and Semantic Segmentation</a>
-                    <br>
-                    <span class="paper-authors">
-                        <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>,
-                        Ashley Prater-Bennette,
-                        <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>
-                    </span>
-                    <br>
-                    <span class="paper-venue"><em>IEEE Open Journal of Signal Processing (OJSP)</em>, 2024</span>
-                    <br>
-                    <span class="paper-links">
-                        <a href="MMSFormer/">project page</a>
-                        <span class="sep">/</span>
-                        <a href="https://ieeexplore.ieee.org/document/10502124" target="_blank" rel="noopener">IEEE Xplore</a>
-                        <span class="sep">/</span>
-                        <a href="https://arxiv.org/abs/2309.04001" target="_blank" rel="noopener">arXiv</a>
-                        <span class="sep">/</span>
-                        <a href="https://github.com/CSIPlab/MMSFormer" target="_blank" rel="noopener">code</a>
-                    </span>
-                    <p class="paper-tldr">
-                        A mixed-modality fusion block that combines information from arbitrary modality combinations, built
-                        into a Multi-Modal Segmentation TransFormer for material and semantic segmentation. Accuracy improves
-                        monotonically as modalities are added, setting state of the art on three datasets.
-                    </p>
-                </div>
-            </article>
-
-            <article class="paper">
-                <div class="paper-thumb">
+                <div class="research-card diagram">
                     <a href="DomainExpansionInverseProblems/">
-                        <img loading="lazy" src="./DomainExpansionInverseProblems/static/images/intro_figure.png" alt="Domain expansion for inverse problems">
+                        <img loading="lazy" src="./DomainExpansionInverseProblems/static/images/intro_figure.png"
+                             alt="Domain expansion for inverse problems">
+                        <h3>Inverse Problems</h3>
                     </a>
                 </div>
-                <div class="paper-body">
-                    <a class="paper-title" href="DomainExpansionInverseProblems/">Domain Expansion via Network Adaptation for Solving Inverse Problems</a>
-                    <br>
-                    <span class="paper-authors">
-                        <a href="https://nebiyouten.github.io/" target="_blank" rel="noopener">Nebiyou Yismaw</a>,
-                        <a href="https://ukmlv.github.io/" target="_blank" rel="noopener">Ulugbek S. Kamilov</a>,
-                        <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>
-                    </span>
-                    <br>
-                    <span class="paper-venue"><em>IEEE Transactions on Computational Imaging (TCI)</em>, 2024</span>
-                    <br>
-                    <span class="paper-links">
-                        <a href="DomainExpansionInverseProblems/">project page</a>
-                        <span class="sep">/</span>
-                        <a href="https://doi.org/10.1109/TCI.2024.3377101" target="_blank" rel="noopener">IEEE Xplore</a>
-                        <span class="sep">/</span>
-                        <a href="https://arxiv.org/abs/2310.06235" target="_blank" rel="noopener">arXiv</a>
-                    </span>
-                    <p class="paper-tldr">
-                        Networks trained to solve inverse problems are fragile under shifts in data distribution, measurement
-                        operator, and noise level. We characterize the effects of those shifts and propose a flexible,
-                        parameter-efficient framework that adapts a pretrained network to expand its domain of validity.
-                    </p>
-                </div>
-            </article>
 
-        </div>
+                <div class="research-card diagram">
+                    <a href="cross-modal-proxy-tokens/">
+                        <img loading="lazy" src="./cross-modal-proxy-tokens/img/model-diagram-4.png"
+                             alt="Cross-modal proxy tokens architecture">
+                        <h3>Robust Multimodal<br>Learning</h3>
+                    </a>
+                </div>
+
+                <div class="research-card diagram">
+                    <a href="slug/">
+                        <img loading="lazy" src="./slug/assets/project/slug/slug-framework.svg"
+                             alt="Single layer unlearning gradient framework">
+                        <h3>Trustworthy Machine<br>Learning</h3>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== Team ==================== -->
+        <section id="team">
+            <h2>Team</h2>
+
+            <p class="pub-intro">
+                Photos and the full alumni list are on the <a href="team.html">team page</a>.
+            </p>
+
+            <!--
+                Source of record: https://intra.ece.ucr.edu/~sasif/group.html
+                ("Current students"). Newest cohort last; keep in sync with team.html.
+            -->
+            <ul class="list">
+                <li>
+                    <span class="time-span">Director</span>
+                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>,
+                    Professor, Electrical and Computer Engineering
+                </li>
+                <li>
+                    <span class="time-span">2022 &ndash; present</span>
+                    <a href="https://ytengtan.github.io/" target="_blank" rel="noopener">Yaoteng Tan</a>, PhD ECE
+                </li>
+                <li>
+                    <span class="time-span">2022 &ndash; present</span>
+                    <a href="https://nebiyouten.github.io/" target="_blank" rel="noopener">Nebiyou Yismaw</a>, PhD ECE
+                </li>
+                <li>
+                    <span class="time-span">2023 &ndash; present</span>
+                    <a href="https://scholar.google.com/citations?user=Lz5Jao4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Yash Garg</a>, PhD ECE
+                </li>
+                <li>
+                    <span class="time-span">2025 &ndash; present</span>
+                    <a href="https://robbyswimmer.github.io/" target="_blank" rel="noopener">Robert Moseley</a>, PhD CSE
+                </li>
+            </ul>
+        </section>
+
+        <!-- ==================== Publications ==================== -->
+        <section id="publications">
+            <h2>Publications</h2>
+
+            <p class="pub-intro">
+                Selected work with project pages, newest first. The full list is on
+                <a href="https://scholar.google.com/citations?user=Dl0puDcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+                and the director's
+                <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">publications page</a>.
+            </p>
+
+            <!-- Tabs: Highlights / by Years -->
+            <div class="pub-view-toggle">
+                <button type="button" class="active" data-view="highlights">Highlights</button>
+                <button type="button" data-view="years">by Years</button>
+            </div>
+
+            <!--
+                To add a paper, copy one <li class="pub-item"> block into BOTH views:
+                the topic group in "Highlights" (with its <p class="pub-tldr">) and the
+                year group in "by Years" (without the tl;dr). Thumbnails are served from
+                each project's own sub-directory.
+            -->
+
+            <!-- ---------- View 0: Highlights (default) ---------- -->
+            <div id="pub-highlights" class="pub-view active">
+
+                <div class="subtopic-nav">
+                    <a href="#topic-imaging">Computational Imaging &amp; Optics</a>
+                    <a href="#topic-inverse">Inverse Problems</a>
+                    <a href="#topic-multimodal">Robust Multimodal Learning</a>
+                    <a href="#topic-trustworthy">Trustworthy Machine Learning</a>
+                    <a href="#topic-tutorials">Tutorials</a>
+                </div>
+
+                <!-- Computational Imaging & Optics -->
+                <div class="pub-group" id="topic-imaging">
+                    <h3>Computational Imaging &amp; Optics</h3>
+                    <ul class="pub-list">
+
+                        <!-- ECCV 2026 · project page lives in the separate CSIPlab/coprime-psi repository -->
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="https://csiplab.github.io/coprime-psi/" target="_blank" rel="noopener">
+                                    <img src="https://csiplab.github.io/coprime-psi/assets/intro_figure_v5.png"
+                                         alt="Self-reference interferometry wavefront sensing overview">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="https://csiplab.github.io/coprime-psi/" target="_blank" rel="noopener">Provable and Robust Wavefront Sensing via Self-Reference Interferometry</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://nebiyouten.github.io/" target="_blank" rel="noopener">Nebiyou Yismaw</a>,
+                                    <a href="https://vishwa91.github.io/" target="_blank" rel="noopener">Vishwanath Saragadam</a>,
+                                    <a href="https://www.ece.cmu.edu/directory/bios/sankaranarayanan-aswin.html" target="_blank" rel="noopener">Aswin C. Sankaranarayanan</a>,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>European Conference on Computer Vision (ECCV)</em>, 2026.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag pub-tag--award">Oral</span>
+                                    <span class="pub-tag">Wavefront Sensing</span>
+                                    <span class="pub-tag">Interferometry</span>
+                                    <span class="pub-links">
+                                        <a href="https://csiplab.github.io/coprime-psi/" target="_blank" rel="noopener">project page</a>
+                                        <a href="https://arxiv.org/abs/2604.03564" target="_blank" rel="noopener">arXiv</a>
+                                        <a href="https://csiplab.github.io/coprime-psi/assets/paper.pdf" target="_blank" rel="noopener">paper</a>
+                                        <a href="https://csiplab.github.io/coprime-psi/assets/supplementary.pdf" target="_blank" rel="noopener">supplementary</a>
+                                    </span>
+                                </div>
+                                <p class="pub-tldr">
+                                    Interfering an incoming wave with spatially shifted copies of itself removes the need for a stable
+                                    reference beam. We recover the global phase by propagating pairwise differences across a connected
+                                    graph, and prove that co-prime shifts guarantee connectivity and bound error accumulation &mdash;
+                                    recovering complete phase profiles from as few as eight measurements, validated on a hardware prototype.
+                                </p>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <!-- Inverse Problems -->
+                <div class="pub-group" id="topic-inverse">
+                    <h3>Inverse Problems</h3>
+                    <ul class="pub-list">
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="DomainExpansionInverseProblems/">
+                                    <img loading="lazy" src="./DomainExpansionInverseProblems/static/images/intro_figure.png"
+                                         alt="Domain expansion for inverse problems">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="DomainExpansionInverseProblems/">Domain Expansion via Network Adaptation for Solving Inverse Problems</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://nebiyouten.github.io/" target="_blank" rel="noopener">Nebiyou Yismaw</a>,
+                                    <a href="https://ukmlv.github.io/" target="_blank" rel="noopener">Ulugbek S. Kamilov</a>,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>IEEE Transactions on Computational Imaging (TCI)</em>, 2024.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag">Inverse Problems</span>
+                                    <span class="pub-tag">Network Adaptation</span>
+                                    <span class="pub-links">
+                                        <a href="DomainExpansionInverseProblems/">project page</a>
+                                        <a href="https://doi.org/10.1109/TCI.2024.3377101" target="_blank" rel="noopener">IEEE Xplore</a>
+                                        <a href="https://arxiv.org/abs/2310.06235" target="_blank" rel="noopener">arXiv</a>
+                                    </span>
+                                </div>
+                                <p class="pub-tldr">
+                                    Networks trained to solve inverse problems are fragile under shifts in data distribution, measurement
+                                    operator, and noise level. We characterize the effects of those shifts and propose a flexible,
+                                    parameter-efficient framework that adapts a pretrained network to expand its domain of validity.
+                                </p>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <!-- Robust Multimodal Learning -->
+                <div class="pub-group" id="topic-multimodal">
+                    <h3>Robust Multimodal Learning</h3>
+                    <ul class="pub-list">
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="cross-modal-proxy-tokens/">
+                                    <img loading="lazy" src="./cross-modal-proxy-tokens/img/model-diagram-4.png"
+                                         alt="Cross-modal proxy tokens architecture">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="cross-modal-proxy-tokens/">Robust Multimodal Learning via Cross-Modal Proxy Tokens</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>,
+                                    Ameya Patil,
+                                    Mashhour Solh,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>Transactions on Machine Learning Research (TMLR)</em>, 2025.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag">Multimodal Learning</span>
+                                    <span class="pub-tag">Missing Modalities</span>
+                                    <span class="pub-links">
+                                        <a href="cross-modal-proxy-tokens/">project page</a>
+                                        <a href="https://openreview.net/forum?id=Wtc6wvcYJ0" target="_blank" rel="noopener">OpenReview</a>
+                                        <a href="https://arxiv.org/abs/2501.17823" target="_blank" rel="noopener">arXiv</a>
+                                        <a href="https://github.com/CSIPlab/Cross-Modal-Proxy-Tokens" target="_blank" rel="noopener">code</a>
+                                    </span>
+                                </div>
+                                <p class="pub-tldr">
+                                    Cross-modal proxy tokens approximate the class token of a missing modality by attending only to the
+                                    tokens of the available modality &mdash; no modality generation, no auxiliary networks. With rank-1
+                                    LoRA adapters in frozen unimodal encoders, this beats state-of-the-art baselines across missing rates
+                                    on five datasets while staying competitive with complete modalities.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="Missing-Modality-Adaptation/">
+                                    <img loading="lazy" src="./Missing-Modality-Adaptation/img/ssf-final.png"
+                                         alt="Parameter-efficient adaptation for missing modalities">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="Missing-Modality-Adaptation/">Robust Multimodal Learning with Missing Modalities via Parameter-Efficient Adaptation</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>,
+                                    Ashley Prater-Bennette,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</em>, 2024.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag">Missing Modalities</span>
+                                    <span class="pub-tag">Parameter-Efficient Adaptation</span>
+                                    <span class="pub-links">
+                                        <a href="Missing-Modality-Adaptation/">project page</a>
+                                        <a href="https://ieeexplore.ieee.org/document/10713849" target="_blank" rel="noopener">IEEE Xplore</a>
+                                        <a href="https://arxiv.org/abs/2310.03986" target="_blank" rel="noopener">arXiv</a>
+                                        <!-- code link removed: https://github.com/CSIPlab/Robust-multimodal-learning returns 404 (no such repo in the CSIPlab org). Restore once the repo is available. -->
+                                    </span>
+                                </div>
+                                <p class="pub-tldr">
+                                    Pretrained multimodal networks degrade sharply when a modality is absent at test time. Modulating
+                                    intermediate features with fewer than 1% of the model's parameters compensates for the missing inputs,
+                                    and often beats dedicated networks trained for each available modality combination &mdash; demonstrated
+                                    on five tasks across seven datasets.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="MMSFormer/">
+                                    <img loading="lazy" src="./MMSFormer/img/MMSFormer-min.png" alt="MMSFormer architecture">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="MMSFormer/">MMSFormer: Multimodal Transformer for Material and Semantic Segmentation</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>,
+                                    Ashley Prater-Bennette,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>IEEE Open Journal of Signal Processing (OJSP)</em>, 2024.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag">Semantic Segmentation</span>
+                                    <span class="pub-tag">Multimodal Fusion</span>
+                                    <span class="pub-links">
+                                        <a href="MMSFormer/">project page</a>
+                                        <a href="https://ieeexplore.ieee.org/document/10502124" target="_blank" rel="noopener">IEEE Xplore</a>
+                                        <a href="https://arxiv.org/abs/2309.04001" target="_blank" rel="noopener">arXiv</a>
+                                        <a href="https://github.com/CSIPlab/MMSFormer" target="_blank" rel="noopener">code</a>
+                                    </span>
+                                </div>
+                                <p class="pub-tldr">
+                                    A mixed-modality fusion block that combines information from arbitrary modality combinations, built
+                                    into a Multi-Modal Segmentation TransFormer for material and semantic segmentation. Accuracy improves
+                                    monotonically as modalities are added, setting state of the art on three datasets.
+                                </p>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <!-- Trustworthy Machine Learning -->
+                <div class="pub-group" id="topic-trustworthy">
+                    <h3>Trustworthy Machine Learning</h3>
+                    <ul class="pub-list">
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="slug/">
+                                    <img loading="lazy" src="./slug/assets/project/slug/slug-framework.svg"
+                                         alt="SLUG: Single Layer Unlearning Gradient">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="slug/">Targeted Unlearning with Single Layer Unlearning Gradient</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://zikuicai.github.io/" target="_blank" rel="noopener">Zikui Cai</a>,
+                                    <a href="https://ytengtan.github.io/" target="_blank" rel="noopener">Yaoteng Tan</a>,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>International Conference on Machine Learning (ICML)</em>, 2025.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag">Machine Unlearning</span>
+                                    <span class="pub-tag">Trustworthy AI</span>
+                                    <span class="pub-links">
+                                        <a href="slug/">project page</a>
+                                        <a href="https://arxiv.org/abs/2407.11867" target="_blank" rel="noopener">arXiv</a>
+                                        <a href="https://github.com/CSIPlab/SLUG" target="_blank" rel="noopener">code</a>
+                                        <a href="https://colab.research.google.com/drive/1sjLWKPIXi961KPV-t1ugIdwaF7bdBjt7?usp=sharing" target="_blank" rel="noopener">demo</a>
+                                    </span>
+                                </div>
+                                <p class="pub-tldr">
+                                    SLUG unlearns targeted information by updating a single critical layer from a one-time gradient
+                                    computation, using layer-importance and gradient-alignment metrics to pick that layer. It removes
+                                    concrete and abstract concepts from CLIP, Stable Diffusion, and VLMs at a small fraction of the
+                                    compute of existing methods.
+                                </p>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <!-- Tutorials -->
+                <div class="pub-group" id="topic-tutorials">
+                    <h3>Tutorials</h3>
+                    <ul class="pub-list">
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="icip2025_multimodal/">
+                                    <img loading="lazy" src="./icip2025_multimodal/img/mml-tutorial.png"
+                                         alt="Robust Multimodal Learning tutorial">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="icip2025_multimodal/">Foundations and Recent Trends in Robust Multimodal Learning</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>,
+                                    <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>.
+                                    <em>IEEE International Conference on Image Processing (ICIP)</em>, 2025.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag pub-tag--award">Tutorial</span>
+                                    <span class="pub-tag">Multimodal Learning</span>
+                                    <span class="pub-links">
+                                        <a href="icip2025_multimodal/">tutorial page</a>
+                                    </span>
+                                </div>
+                                <p class="pub-tldr">
+                                    A tutorial overview of robust multimodal learning, from the fundamentals of fusion, alignment, and
+                                    representation learning through the architectures and models that keep performance from collapsing
+                                    when modalities are noisy or missing.
+                                </p>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- ---------- View 1: by Years ---------- -->
+            <div id="pub-by-years" class="pub-view">
+
+                <!-- 2026 -->
+                <div class="pub-group">
+                    <h3>2026</h3>
+                    <ul class="pub-list">
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="https://csiplab.github.io/coprime-psi/" target="_blank" rel="noopener">
+                                    <img src="https://csiplab.github.io/coprime-psi/assets/intro_figure_v5.png"
+                                         alt="Self-reference interferometry wavefront sensing overview">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="https://csiplab.github.io/coprime-psi/" target="_blank" rel="noopener">Provable and Robust Wavefront Sensing via Self-Reference Interferometry</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://nebiyouten.github.io/" target="_blank" rel="noopener">Nebiyou Yismaw</a>,
+                                    <a href="https://vishwa91.github.io/" target="_blank" rel="noopener">Vishwanath Saragadam</a>,
+                                    <a href="https://www.ece.cmu.edu/directory/bios/sankaranarayanan-aswin.html" target="_blank" rel="noopener">Aswin C. Sankaranarayanan</a>,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>European Conference on Computer Vision (ECCV)</em>, 2026.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag pub-tag--award">Oral</span>
+                                    <span class="pub-tag">Wavefront Sensing</span>
+                                    <span class="pub-links">
+                                        <a href="https://csiplab.github.io/coprime-psi/" target="_blank" rel="noopener">project page</a>
+                                        <a href="https://arxiv.org/abs/2604.03564" target="_blank" rel="noopener">arXiv</a>
+                                        <a href="https://csiplab.github.io/coprime-psi/assets/paper.pdf" target="_blank" rel="noopener">paper</a>
+                                        <a href="https://csiplab.github.io/coprime-psi/assets/supplementary.pdf" target="_blank" rel="noopener">supplementary</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <!-- 2025 -->
+                <div class="pub-group">
+                    <h3>2025</h3>
+                    <ul class="pub-list">
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="cross-modal-proxy-tokens/">
+                                    <img loading="lazy" src="./cross-modal-proxy-tokens/img/model-diagram-4.png"
+                                         alt="Cross-modal proxy tokens architecture">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="cross-modal-proxy-tokens/">Robust Multimodal Learning via Cross-Modal Proxy Tokens</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>,
+                                    Ameya Patil,
+                                    Mashhour Solh,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>Transactions on Machine Learning Research (TMLR)</em>, 2025.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag">Multimodal Learning</span>
+                                    <span class="pub-tag">Missing Modalities</span>
+                                    <span class="pub-links">
+                                        <a href="cross-modal-proxy-tokens/">project page</a>
+                                        <a href="https://openreview.net/forum?id=Wtc6wvcYJ0" target="_blank" rel="noopener">OpenReview</a>
+                                        <a href="https://arxiv.org/abs/2501.17823" target="_blank" rel="noopener">arXiv</a>
+                                        <a href="https://github.com/CSIPlab/Cross-Modal-Proxy-Tokens" target="_blank" rel="noopener">code</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="slug/">
+                                    <img loading="lazy" src="./slug/assets/project/slug/slug-framework.svg"
+                                         alt="SLUG: Single Layer Unlearning Gradient">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="slug/">Targeted Unlearning with Single Layer Unlearning Gradient</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://zikuicai.github.io/" target="_blank" rel="noopener">Zikui Cai</a>,
+                                    <a href="https://ytengtan.github.io/" target="_blank" rel="noopener">Yaoteng Tan</a>,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>International Conference on Machine Learning (ICML)</em>, 2025.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag">Machine Unlearning</span>
+                                    <span class="pub-tag">Trustworthy AI</span>
+                                    <span class="pub-links">
+                                        <a href="slug/">project page</a>
+                                        <a href="https://arxiv.org/abs/2407.11867" target="_blank" rel="noopener">arXiv</a>
+                                        <a href="https://github.com/CSIPlab/SLUG" target="_blank" rel="noopener">code</a>
+                                        <a href="https://colab.research.google.com/drive/1sjLWKPIXi961KPV-t1ugIdwaF7bdBjt7?usp=sharing" target="_blank" rel="noopener">demo</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="icip2025_multimodal/">
+                                    <img loading="lazy" src="./icip2025_multimodal/img/mml-tutorial.png"
+                                         alt="Robust Multimodal Learning tutorial">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="icip2025_multimodal/">Foundations and Recent Trends in Robust Multimodal Learning</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>,
+                                    <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>.
+                                    <em>IEEE International Conference on Image Processing (ICIP)</em>, 2025.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag pub-tag--award">Tutorial</span>
+                                    <span class="pub-tag">Multimodal Learning</span>
+                                    <span class="pub-links">
+                                        <a href="icip2025_multimodal/">tutorial page</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <!-- 2024 -->
+                <div class="pub-group">
+                    <h3>2024</h3>
+                    <ul class="pub-list">
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="Missing-Modality-Adaptation/">
+                                    <img loading="lazy" src="./Missing-Modality-Adaptation/img/ssf-final.png"
+                                         alt="Parameter-efficient adaptation for missing modalities">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="Missing-Modality-Adaptation/">Robust Multimodal Learning with Missing Modalities via Parameter-Efficient Adaptation</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>,
+                                    Ashley Prater-Bennette,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</em>, 2024.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag">Missing Modalities</span>
+                                    <span class="pub-tag">Parameter-Efficient Adaptation</span>
+                                    <span class="pub-links">
+                                        <a href="Missing-Modality-Adaptation/">project page</a>
+                                        <a href="https://ieeexplore.ieee.org/document/10713849" target="_blank" rel="noopener">IEEE Xplore</a>
+                                        <a href="https://arxiv.org/abs/2310.03986" target="_blank" rel="noopener">arXiv</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="MMSFormer/">
+                                    <img loading="lazy" src="./MMSFormer/img/MMSFormer-min.png" alt="MMSFormer architecture">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="MMSFormer/">MMSFormer: Multimodal Transformer for Material and Semantic Segmentation</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://kaykobad.github.io/" target="_blank" rel="noopener">Md Kaykobad Reza</a>,
+                                    Ashley Prater-Bennette,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>IEEE Open Journal of Signal Processing (OJSP)</em>, 2024.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag">Semantic Segmentation</span>
+                                    <span class="pub-tag">Multimodal Fusion</span>
+                                    <span class="pub-links">
+                                        <a href="MMSFormer/">project page</a>
+                                        <a href="https://ieeexplore.ieee.org/document/10502124" target="_blank" rel="noopener">IEEE Xplore</a>
+                                        <a href="https://arxiv.org/abs/2309.04001" target="_blank" rel="noopener">arXiv</a>
+                                        <a href="https://github.com/CSIPlab/MMSFormer" target="_blank" rel="noopener">code</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <div class="pub-teaser">
+                                <a href="DomainExpansionInverseProblems/">
+                                    <img loading="lazy" src="./DomainExpansionInverseProblems/static/images/intro_figure.png"
+                                         alt="Domain expansion for inverse problems">
+                                </a>
+                            </div>
+                            <div class="pub-content">
+                                <div class="pub-title">
+                                    <a href="DomainExpansionInverseProblems/">Domain Expansion via Network Adaptation for Solving Inverse Problems</a>
+                                </div>
+                                <div class="pub-meta">
+                                    <a href="https://nebiyouten.github.io/" target="_blank" rel="noopener">Nebiyou Yismaw</a>,
+                                    <a href="https://ukmlv.github.io/" target="_blank" rel="noopener">Ulugbek S. Kamilov</a>,
+                                    <a href="https://intra.ece.ucr.edu/~sasif/" target="_blank" rel="noopener">M. Salman Asif</a>.
+                                    <em>IEEE Transactions on Computational Imaging (TCI)</em>, 2024.
+                                </div>
+                                <div class="pub-meta-row">
+                                    <span class="pub-tag">Inverse Problems</span>
+                                    <span class="pub-tag">Network Adaptation</span>
+                                    <span class="pub-links">
+                                        <a href="DomainExpansionInverseProblems/">project page</a>
+                                        <a href="https://doi.org/10.1109/TCI.2024.3377101" target="_blank" rel="noopener">IEEE Xplore</a>
+                                        <a href="https://arxiv.org/abs/2310.06235" target="_blank" rel="noopener">arXiv</a>
+                                    </span>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
-    <footer class="site-footer">
-        <p>&copy; 2023&ndash;2026 Computational Sensing and Information Processing Lab, University of California, Riverside</p>
+    <footer>
+        &copy; 2023&ndash;2026 Computational Sensing and Information Processing Lab,
+        University of California, Riverside
     </footer>
 
-</div>
+    <script>
+    // Toggle between "Highlights" and "by Years"
+    document.addEventListener('DOMContentLoaded', function () {
+      var buttons = document.querySelectorAll('.pub-view-toggle button');
+      var views = {
+        highlights: document.getElementById('pub-highlights'),
+        years: document.getElementById('pub-by-years')
+      };
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-view');
+          if (!views[target]) return;
+
+          // Button active state
+          buttons.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+
+          // View visibility
+          Object.keys(views).forEach(function (key) {
+            views[key].classList.toggle('active', key === target);
+          });
+        });
+      });
+    });
+    </script>
+
 </body>
 </html>
